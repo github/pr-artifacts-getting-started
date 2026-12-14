@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launchpad | Release board</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #17243b;
+      background: #f7f8fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { color: #fff; background: #192849; }
+    .masthead, main { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .masthead { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+    .mark { padding: 2px 8px; border-radius: 6px; background: #5065b2; font-weight: 800; }
+    .brand { font-weight: 750; }
+    .workspace { color: #d3ddff; font-size: .85rem; margin-left: auto; }
+    main { padding-block: 32px; }
+    .eyebrow { margin: 0; color: #3a50a0; font-size: .78rem; font-weight: 750; letter-spacing: .1em; }
+    h1 { margin: 2px 0 4px; font-size: clamp(1.9rem, 5vw, 2.45rem); line-height: 1.15; }
+    .description { margin: 0; color: #53617b; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-block: 20px; }
+    .controls label { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 650; }
+    select { font: inherit; color: inherit; background: #fff; border: 1px solid #aeb9d0; border-radius: 8px; padding: 6px 10px; }
+    .summary { margin: 0; color: #53617b; font-size: .85rem; }
+    .board { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 12px; overflow-x: auto; }
+    .lane { min-width: 0; border: 1px solid #dfe4f1; background: #eef1f8; padding: 10px; border-radius: 12px; }
+    h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding-inline: 3px; font-size: .95rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #68768f; }
+    .lane:nth-child(2) .dot { background: #465bb0; }
+    .lane:nth-child(3) .dot { background: #278462; }
+    .count { margin-left: auto; color: #53617b; font-weight: 500; }
+    .task { background: #fff; border: 1px solid #dfe4f1; border-radius: 9px; padding: 10px 12px; }
+    .task + .task { margin-top: 7px; }
+    .task-id, .task-team, .empty { color: #53617b; font-size: .78rem; }
+    .task-title { margin: 4px 0 8px; font-size: .93rem; line-height: 1.25; }
+    .task-meta { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .priority { padding: 1px 7px; border-radius: 100px; font-size: .74rem; font-weight: 650; }
+    .high { color: #892417; background: #ffebe5; }
+    .medium { color: #654800; background: #fff2cc; }
+    .low { color: #2e4876; background: #e8efff; }
+    .empty { margin: 0; padding: 8px 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <span class="mark" aria-hidden="true">L</span>
+      <span class="brand">Launchpad</span>
+      <span class="workspace">Product workspace</span>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">PROJECT ALPHA</p>
+    <h1>Release board</h1>
+    <p class="description">Track what needs to happen before the project launches.</p>
+    <div class="controls">
+      <label>Team
+        <select id="team">
+          <option value="all">All teams</option>
+          <option>Engineering</option>
+          <option>Design</option>
+          <option>Support</option>
+        </select>
+      </label>
+      <p class="summary" id="summary" role="status"></p>
+    </div>
+    <div class="board" id="board" aria-label="Release tasks"></div>
+  </main>
+  <script>
+    const lanes = ['To do', 'In progress', 'Done'];
+    const tasks = [
+      [104, 'Review staging access', 'Engineering', 'High', 'To do'],
+      [108, 'Polish the empty state', 'Design', 'Medium', 'To do'],
+      [111, 'Prepare help center screenshots', 'Support', 'Low', 'To do'],
+      [102, 'Check keyboard navigation', 'Design', 'High', 'In progress'],
+      [105, 'Verify the release smoke test', 'Engineering', 'Medium', 'In progress'],
+      [109, 'Draft the troubleshooting guide', 'Support', 'Medium', 'In progress'],
+      [101, 'Confirm the rollback plan', 'Engineering', 'High', 'Done'],
+      [103, 'Sign off on onboarding copy', 'Design', 'Low', 'Done'],
+      [106, 'Collect the pilot feedback', 'Support', 'Low', 'Done'],
+    ];
+    const team = document.querySelector('#team');
+    const board = document.querySelector('#board');
+    const summary = document.querySelector('#summary');
+
+    function render() {
+      const visible = tasks.filter(task => team.value === 'all' || team.value === task[2]);
+      summary.textContent = `Showing ${visible.length} of ${tasks.length} tasks`;
+      board.innerHTML = lanes.map(lane => {
+        const cards = visible.filter(task => task[4] === lane);
+        return `<section class="lane">
+          <h2><span class="dot" aria-hidden="true"></span>${lane}<span class="count">${cards.length}</span></h2>
+          ${cards.map(([id, title, group, priority]) => `<article class="task">
+            <span class="task-id">LA-${id}</span>
+            <h3 class="task-title">${title}</h3>
+            <div class="task-meta"><span class="task-team">${group}</span>
+              <span class="priority ${priority.toLowerCase()}">${priority}</span></div>
+          </article>`).join('') || '<p class="empty">No matching tasks</p>'}
+        </section>`;
+      }).join('');
+    }
+
+    team.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
