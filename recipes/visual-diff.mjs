@@ -61,11 +61,13 @@ async function walkBoard(page, viewport) {
   steps.push({title: 'Find a task by ID', result: 'Searching for LA-104 narrows the board to Review staging access.'});
 
   const progress = page.locator('#readiness');
-  const countBefore = Number(await progress.getAttribute('value'));
+  const countBefore = await progress.evaluate(element => element.value);
   await page.locator('[data-task-id="104"]').selectOption('Done');
-  if (!await page.locator('#lane-2 [data-task-id="104"]:focus').count() ||
-      Number(await progress.getAttribute('value')) !== countBefore + 1) {
-    throw new Error('Moving LA-104 did not preserve focus and increment completion.');
+  if (!await page.locator('[aria-labelledby="lane-2"] [data-task-id="104"]:focus').count()) {
+    throw new Error('LA-104 did not move to Done with focus on its status control.');
+  }
+  if (await progress.evaluate(element => element.value) !== countBefore + 1) {
+    throw new Error('Moving LA-104 to Done did not increment completion.');
   }
   steps.push({title: 'Move the task to Done', result: 'LA-104 moves to Done, retains keyboard focus, and increases the completed count by one.'});
 }
