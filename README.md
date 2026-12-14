@@ -109,9 +109,9 @@ one screen. Publish it as the "Assessment" artifact for the PR's head commit.
 Create a Visual Diff artifact for pull request #<number> in <owner>/<repo>.
 Run the app on the base and head commits, take matching desktop and mobile
 screenshots, and build a single self-contained HTML page with a before/after
-slider and short notes on each visible change. No scripts or external assets;
-embed images as data: URIs. Publish it as the "Visual Diff" embedded_html
-artifact for the PR's head commit.
+slider and short notes on each visible change. No <script> tags or external
+assets (inline event handlers are fine); embed images as data: URIs. Publish
+it as the "Visual Diff" embedded_html artifact for the PR's head commit.
 ```
 
 To publish an artifact yourself, save it to a file and run:
@@ -123,7 +123,7 @@ gh api --method PUT "repos/OWNER/REPO/pulls/NUMBER/artifacts/Assessment" \
   -F body=@assessment.md
 ```
 
-Use `type=embedded_html` for HTML artifacts, and URL-encode names that contain spaces, such as `Visual%20Diff`.
+Use `type=embedded_html` for HTML artifacts. Names can contain only letters, numbers, spaces, `.`, `_`, and `-`; URL-encode spaces, as in `Visual%20Diff`. Publishing replaces any existing artifact with the same name.
 
 ## Requirements
 
