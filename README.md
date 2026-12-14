@@ -2,22 +2,36 @@
 
 This repository helps you get started with **pull request artifacts**, now in public preview as of December 15, 2026. Artifacts give pull requests an **Artifacts** tab where people, apps, and agents can attach reports, screenshots, and other review evidence alongside the code. To learn more, see the [GitHub Changelog](https://github.blog/changelog/).
 
-It includes sample artifacts you can try on an example pull request, then copy and adapt for your own repositories:
+It includes sample artifacts you can explore on an example pull request, then copy and adapt for your own repositories. We'll keep adding sample artifacts here as we go.
 
-| Artifact | What a reviewer gets | Best for |
-| --- | --- | --- |
-| **Assessment** | A short Markdown brief with branch state, what changed, and where to focus the review. | Any repository |
-| **Visual Diff** | An HTML before/after slider with screenshot pins, browser checks, walkthrough steps, and touched files. | Websites and web apps |
+## What's in this repository
 
-We'll keep adding sample artifacts here as we go.
+- **Launchpad demo** ([`demo/index.html`](demo/index.html)): a small, static release board with nine fictional tasks. It gives the example pull request a realistic UI change to review, with no build, backend, or database.
+- **Example pull request** ([#1](https://github.com/github/pr-artifacts-getting-started/pull/1)): adds search, filters, status changes, and quick add to Launchpad. Open its **Artifacts** tab to see three sample artifacts. The pull request won't be merged, and it includes intentionally seeded bugs so you can see how artifacts surface problems.
+- **Recipes** ([`recipes/`](recipes)): Node.js scripts that generate the Assessment and Visual Diff and publish them to a pull request. Copy them into your repository and adapt them.
+- **Example notes** ([`examples/`](examples)): the reviewer notes used to write the example pull request's Assessment.
+- **Workflow** ([`publish-example-visual-diff.yml`](.github/workflows/publish-example-visual-diff.yml)): a GitHub Actions workflow that regenerates the example pull request's Visual Diff.
 
-Pull request artifacts appear in the pull request's **Artifacts** tab. They're separate from the files you download from an Actions run.
+## Sample artifacts
+
+| Artifact | Format | What a reviewer gets | How it's created |
+| --- | --- | --- | --- |
+| **Copilot Code Review** | Markdown | Copilot's review summary, with open issues ranked by severity. | Automatically, when Copilot reviews the pull request. Request Copilot as a reviewer, or set up automatic reviews with a ruleset. |
+| **Assessment** | Markdown | A short brief with branch state, what changed, and where to focus the review. | [`recipes/assessment.mjs`](recipes/assessment.mjs). Works in any repository. |
+| **Visual Diff** | HTML | A before/after slider with screenshot pins, browser checks, walkthrough steps, and touched files. | [`recipes/visual-diff.mjs`](recipes/visual-diff.mjs). Best for websites and web apps. |
+
+## How pull request artifacts work
+
+- An artifact is a Markdown or HTML document attached to a pull request. HTML artifacts can be interactive.
+- Each artifact has a name and can be tied to a specific commit, so reviewers know which version of the change it describes.
+- To publish an artifact, send a `PUT` request to `/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{name}`. This creates the artifact, or replaces an existing artifact with the same name. The recipes here use the GitHub CLI to make this request.
+- Artifacts appear in the pull request's **Artifacts** tab. They're separate from the files you download from an Actions run.
 
 ## Try it on Launchpad
 
-Launchpad is a small release board with nine fictional tasks. Open [`demo/index.html`](demo/index.html) in a browser; no build, backend, or database is needed.
+Open [`demo/index.html`](demo/index.html) in a browser to try the board yourself.
 
-The [example PR](https://github.com/github/pr-artifacts-getting-started/pull/1) turns the sample board into a dark launch workspace with search, filters, and status changes. Start with **Assessment** for review focus, then open **Visual Diff** to compare desktop and mobile layouts.
+The [example PR](https://github.com/github/pr-artifacts-getting-started/pull/1) turns the sample board into a dark launch workspace with search, filters, status changes, and quick add. Start with **Copilot Code Review** to see the issues Copilot found, then read **Assessment** for review focus and open **Visual Diff** to compare desktop and mobile layouts.
 
 ### Open the example PR
 
