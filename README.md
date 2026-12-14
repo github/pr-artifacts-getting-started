@@ -71,3 +71,30 @@ In this repository, you can also run **Actions → Publish example visual diff**
 - **Visual Diff:** Copy [`visual-diff.mjs`](recipes/visual-diff.mjs), [`visual-diff-card.mjs`](recipes/visual-diff-card.mjs), and [`github.mjs`](recipes/github.mjs). Check that both PR commits are available locally. Replace the demo's `git show`/`page.setContent` capture with your own trusted base and head builds, using the same fixture data, viewport sizes, and page state for both. Point the pins and walkthrough at meaningful changes in your app. The comparison embeds its images and controls, so reviewers do not need a preview server.
 
 Both recipes publish against the PR head they inspected and refuse to publish if the PR has closed or its base/head changed during generation.
+
+## Requirements
+
+- **To try the demo:** a web browser. [`demo/index.html`](demo/index.html) is a single static page.
+- **To generate artifacts:** Node.js 22 or later and Git. Both PR commits must be available in your local clone.
+- **To publish artifacts:** the [GitHub CLI](https://cli.github.com/), signed in with permission to write to the pull request, on a repository where pull request artifacts are available.
+- **For Visual Diff:** [Playwright](https://playwright.dev/) with Chromium. Install them with the commands in [Generate and publish the artifacts](#generate-and-publish-the-artifacts).
+
+## Contributing
+
+New sample artifacts and improvements to the existing recipes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+This project is licensed under the terms of the MIT open source license. Please refer to the [LICENSE](./LICENSE) file for the full terms.
+
+## Maintainers
+
+This repository is maintained by [@github/pull-requests](https://github.com/orgs/github/teams/pull-requests). See [CODEOWNERS](.github/CODEOWNERS).
+
+## Support
+
+This project is under active development. Open an issue for bugs, questions, or ideas for new sample artifacts. See [SUPPORT.md](SUPPORT.md) for details.
+
+## Acknowledgement
+
+The sample artifacts were created by the GitHub pull requests team.
