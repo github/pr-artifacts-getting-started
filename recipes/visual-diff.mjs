@@ -90,7 +90,7 @@ const html = `<style>
   #launchpad-diff .separator { margin-right: 8px; }
 </style>
 <div id="launchpad-diff">
-  <h1>Launchpad release board: visual diff</h1>
+  <h1>Visual Diff: Launchpad release board</h1>
   <p>Switch viewports and compare the base and head commits. Watch for the Priority filter and how the status lanes lay out on narrow screens.</p>
   <span class="control-label">Viewport:</span>
   <input type="radio" name="launchpad-viewport" id="launchpad-desktop" checked><label for="launchpad-desktop">Desktop</label>
@@ -109,7 +109,7 @@ await saveArtifact({
   pull,
   output: 'out/visual-diff.html',
   body: html,
-  name: 'visual-diff',
+  name: 'Visual Diff',
   type: 'embedded_html',
   publish,
 });

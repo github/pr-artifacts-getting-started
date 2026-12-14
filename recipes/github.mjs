@@ -27,7 +27,7 @@ export async function saveArtifact({endpoint, pull, output, body, name, type, pu
   execFileSync(
     'gh',
     [
-      'api', '--method', 'PUT', `${endpoint}/artifacts/${name}`,
+      'api', '--method', 'PUT', `${endpoint}/artifacts/${encodeURIComponent(name)}`,
       '-f', `type=${type}`, '-f', `commit_oid=${pull.head.sha}`, '-F', `body=@${output}`,
     ],
     {stdio: ['ignore', 'ignore', 'inherit']},

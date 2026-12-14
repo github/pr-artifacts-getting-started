@@ -31,7 +31,7 @@ await saveArtifact({
   endpoint,
   pull,
   output: 'out/assessment.md',
-  body: `# PR assessment
+  body: `# PR Assessment
 
 **Branch state:** ${merge}. ${pull.draft ? 'This PR is a draft.' : ''}
 
@@ -40,7 +40,7 @@ await saveArtifact({
 
 ${notes}
 `,
-  name: 'assessment',
+  name: 'Assessment',
   type: 'generic',
   publish,
 });
