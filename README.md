@@ -1,13 +1,17 @@
 # Getting started with pull request artifacts
 
-Give reviewers more than a code diff. This starter shows how to attach two kinds of review evidence to the same pull request:
+This repository helps you get started with **pull request artifacts**, now in public preview as of December 15, 2026. Artifacts give pull requests an **Artifacts** tab where people, apps, and agents can attach reports, screenshots, and other review evidence alongside the code. To learn more, see the [GitHub Changelog](https://github.blog/changelog/).
+
+It includes sample artifacts you can try on an example pull request, then copy and adapt for your own repositories:
 
 | Artifact | What a reviewer gets | Best for |
 | --- | --- | --- |
 | **Assessment** | A short Markdown brief with branch state, what changed, and where to focus the review. | Any repository |
 | **Visual Diff** | An HTML before/after slider with screenshot pins, browser checks, walkthrough steps, and touched files. | Websites and web apps |
 
-These are **pull request artifacts**. They appear in the pull request's **Artifacts** tab, not in an Actions run's artifact download list.
+We'll keep adding sample artifacts here as we go.
+
+Pull request artifacts appear in the pull request's **Artifacts** tab. They're separate from the files you download from an Actions run.
 
 ## Try it on Launchpad
 
