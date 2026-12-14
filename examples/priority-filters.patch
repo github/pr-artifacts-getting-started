@@ -1,20 +1,169 @@
 diff --git a/demo/index.html b/demo/index.html
+index fe6059e..d35b2e9 100644
 --- a/demo/index.html
 +++ b/demo/index.html
-@@ -44,6 +44,9 @@
-     .medium { color: #654800; background: #fff2cc; }
-     .low { color: #2e4876; background: #e8efff; }
+@@ -6,59 +6,119 @@
+   <title>Launchpad | Release board</title>
+   <style>
+     :root {
+-      color-scheme: light;
+-      font: 16px/1.5 system-ui, sans-serif;
+-      color: #17243b;
+-      background: #f7f8fc;
++      color-scheme: dark;
++      font: 16px/1.45 system-ui, sans-serif;
++      color: #f6f6f8;
++      background: #09090b;
++      --panel: #111114;
++      --surface: #19191e;
++      --border: #303037;
++      --muted: #b7b7c3;
++      --violet: #c4b0ff;
++      --blue: #90baff;
+     }
+     * { box-sizing: border-box; }
+     body { margin: 0; }
+-    header { color: #fff; background: #192849; }
+-    .masthead, main { width: min(1120px, 100% - 32px); margin-inline: auto; }
+-    .masthead { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+-    .mark { padding: 2px 8px; border-radius: 6px; background: #5065b2; font-weight: 800; }
+-    .brand { font-weight: 750; }
+-    .workspace { color: #d3ddff; font-size: .85rem; margin-left: auto; }
+-    main { padding-block: 32px; }
+-    .eyebrow { margin: 0; color: #3a50a0; font-size: .78rem; font-weight: 750; letter-spacing: .1em; }
+-    h1 { margin: 2px 0 4px; font-size: clamp(1.9rem, 5vw, 2.45rem); line-height: 1.15; }
+-    .description { margin: 0; color: #53617b; }
+-    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-block: 20px; }
+-    .controls label { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 650; }
+-    select { font: inherit; color: inherit; background: #fff; border: 1px solid #aeb9d0; border-radius: 8px; padding: 6px 10px; }
+-    .summary { margin: 0; color: #53617b; font-size: .85rem; }
+-    .board { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 12px; overflow-x: auto; }
+-    .lane { min-width: 0; border: 1px solid #dfe4f1; background: #eef1f8; padding: 10px; border-radius: 12px; }
+-    h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding-inline: 3px; font-size: .95rem; }
+-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #68768f; }
+-    .lane:nth-child(2) .dot { background: #465bb0; }
+-    .lane:nth-child(3) .dot { background: #278462; }
+-    .count { margin-left: auto; color: #53617b; font-weight: 500; }
+-    .task { background: #fff; border: 1px solid #dfe4f1; border-radius: 9px; padding: 10px 12px; }
++    header { background: var(--panel); border-bottom: 1px solid var(--border); }
++    .masthead, main { width: min(1180px, 100% - 32px); margin-inline: auto; }
++    .masthead { display: flex; align-items: center; gap: 10px; min-height: 52px; }
++    .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: #111018; background: linear-gradient(135deg, var(--violet), var(--blue)); }
++    .brand { font-weight: 750; letter-spacing: -.025em; }
++    .workspace { display: flex; align-items: center; gap: 6px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: .72rem; margin-left: auto; }
++    .workspace::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
++    main { padding-block: 18px 24px; }
++    .overview {
++      display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(16rem, .57fr);
++      gap: 14px 20px; margin-bottom: 12px; padding: 13px 16px;
++      border: 1px solid var(--border); border-radius: 15px;
++      background: radial-gradient(ellipse at top left, #281b42, transparent 64%), var(--panel);
++    }
++    .eyebrow { margin: 0; color: var(--violet); font-size: .65rem; font-weight: 750; letter-spacing: .14em; }
++    h1 { margin: 3px 0 4px; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.04; letter-spacing: -.05em; }
++    .description { margin: 0; color: var(--muted); font-size: .85rem; }
++    .readiness { display: grid; gap: 6px; background: #111116; border: 1px solid #3a3748; border-radius: 10px; padding: 9px 11px; }
++    .readiness h2 { margin: 0; font-size: .82rem; letter-spacing: -.01em; }
++    .readiness p { margin: 0; color: var(--muted); font-size: .73rem; }
++    progress { width: 100%; height: 6px; accent-color: var(--blue); }
++    progress::-webkit-progress-bar { background: #30303b; border-radius: 999px; }
++    progress::-webkit-progress-value { background: linear-gradient(90deg, var(--violet), var(--blue)); border-radius: 999px; }
++    .controls { display: grid; align-items: end; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
++    .controls label { display: grid; gap: 4px; min-width: 0; font-size: .78rem; font-weight: 650; }
++    select, input, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid #62626f; border-radius: 7px; padding: 6px 9px; }
++    input::placeholder { color: var(--muted); }
++    .controls input, .controls select { min-width: 0; width: 100%; }
++    .controls button { border-color: transparent; background: transparent; color: var(--violet); font-size: .78rem; font-weight: 650; cursor: pointer; }
++    .controls button:hover:not(:disabled) { background: #262034; }
++    .controls button:disabled { cursor: default; color: #a0a0ac; }
++    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
++    .summary { margin: 8px 0; color: var(--muted); font-size: .76rem; }
++    .quick-add { display: flex; gap: 8px; margin-top: 10px; }
++    .quick-add input { flex: 1; min-width: 0; }
++    .quick-add button { color: #111018; background: linear-gradient(135deg, var(--violet), var(--blue)); border: 0; font-weight: 650; cursor: pointer; }
++    .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
++    .lane { min-width: 0; border: 1px solid var(--border); background: var(--panel); padding: 9px; border-radius: 12px; }
++    .lane h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding-inline: 3px; font-size: .84rem; }
++    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
++    .lane:nth-child(2) .dot { background: var(--blue); }
++    .lane:nth-child(3) .dot { background: var(--violet); }
++    .count { margin-left: auto; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0 6px; font-size: .7rem; font-weight: 650; }
++    .task { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
++    .task:focus-within { border-color: #6a6b80; }
+     .task + .task { margin-top: 7px; }
+-    .task-id, .task-team, .empty { color: #53617b; font-size: .78rem; }
+-    .task-title { margin: 4px 0 8px; font-size: .93rem; line-height: 1.25; }
+-    .task-meta { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+-    .priority { padding: 1px 7px; border-radius: 100px; font-size: .74rem; font-weight: 650; }
+-    .high { color: #892417; background: #ffebe5; }
+-    .medium { color: #654800; background: #fff2cc; }
+-    .low { color: #2e4876; background: #e8efff; }
++    .task-id, .task-team, .empty { color: var(--muted); font-size: .75rem; }
++    .task-id { font-variant-numeric: tabular-nums; }
++    .task-title { margin: 4px 0 6px; font-size: .94rem; line-height: 1.25; letter-spacing: -.01em; }
++    .task-meta, .task-footer { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
++    .task-footer { flex-wrap: wrap; }
++    .task-status { max-width: 100%; background: var(--panel); padding: 3px 5px; font-size: .72rem; cursor: pointer; }
++    .priority { padding: 1px 7px; border: 1px solid transparent; border-radius: 999px; font-size: .68rem; font-weight: 650; }
++    .high { color: var(--violet); background: #29213d; border-color: #483a62; }
++    .medium { color: var(--blue); background: #192941; border-color: #344768; }
++    .low { color: var(--muted); background: #25252c; border-color: #393941; }
      .empty { margin: 0; padding: 8px 3px; }
++    .no-results { padding: 20px; border: 1px dashed #62626f; border-radius: 12px; background: var(--panel); text-align: center; }
++    .no-results h2 { margin: 0 0 4px; font-size: 1rem; }
++    .no-results p { margin: 0; color: var(--muted); font-size: .85rem; }
++    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 +    @media (max-width: 720px) {
-+      .board { grid-template-columns: minmax(0, 1fr); overflow-x: visible; }
++      .overview, .board { grid-template-columns: minmax(0, 1fr); }
++      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++      .search { grid-column: 1 / -1; }
++      .controls button { grid-column: 2; justify-self: end; }
++      .controls input, .controls select, .controls button, .task-status { min-height: 36px; }
++      .controls input, .controls select, .task-status { font-size: 1rem; }
 +    }
    </style>
  </head>
  <body>
-@@ -67,6 +70,14 @@
+   <header>
+     <div class="masthead">
+-      <span class="mark" aria-hidden="true">L</span>
++      <span class="mark" aria-hidden="true">
++        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
++          <path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
++        </svg>
++      </span>
+       <span class="brand">Launchpad</span>
+       <span class="workspace">Product workspace</span>
+     </div>
+   </header>
+   <main>
+-    <p class="eyebrow">PROJECT ALPHA</p>
+-    <h1>Release board</h1>
+-    <p class="description">Track what needs to happen before the project launches.</p>
++    <div class="overview">
++      <div>
++        <p class="eyebrow">PROJECT ALPHA</p>
++        <h1>Release board</h1>
++        <p class="description">Find, prioritize, and move work before launch.</p>
++      </div>
++      <section class="readiness" aria-labelledby="readiness-title">
++        <h2 id="readiness-title">Release readiness</h2>
++        <progress id="readiness" aria-labelledby="readiness-title"></progress>
++        <p id="readiness-counts"></p>
++      </section>
++    </div>
+     <div class="controls">
++      <label class="search">Search tasks
++        <input id="search" type="search" placeholder="Task title or ID" autocomplete="off">
++      </label>
+       <label>Team
+         <select id="team">
+           <option value="all">All teams</option>
+@@ -67,9 +127,27 @@
            <option>Support</option>
          </select>
        </label>
+-      <p class="summary" id="summary" role="status"></p>
 +      <label>Priority
 +        <select id="priority">
 +          <option value="all">All priorities</option>
@@ -23,24 +172,168 @@ diff --git a/demo/index.html b/demo/index.html
 +          <option>Low</option>
 +        </select>
 +      </label>
-       <p class="summary" id="summary" role="status"></p>
++      <button id="reset-filters" type="button">Reset filters</button>
      </div>
-     <div class="board" id="board" aria-label="Release tasks"></div>
-@@ -87,2 +98,3 @@
+-    <div class="board" id="board" aria-label="Release tasks"></div>
++    <form class="quick-add" id="quick-add">
++      <input id="new-task" placeholder="Add a launch task…" autocomplete="off">
++      <button type="submit">Add task</button>
++    </form>
++    <p class="summary" id="summary" role="status"></p>
++    <p class="sr-only" id="task-announcement" role="status"></p>
++    <section class="no-results" id="no-results" hidden>
++      <h2>No matching tasks</h2>
++      <p>Try a different search or reset your filters.</p>
++    </section>
++    <div class="board" id="board" role="region" aria-label="Release tasks"></div>
+   </main>
+   <script>
+     const lanes = ['To do', 'In progress', 'Done'];
+@@ -83,29 +161,107 @@
+       [101, 'Confirm the rollback plan', 'Engineering', 'High', 'Done'],
+       [103, 'Sign off on onboarding copy', 'Design', 'Low', 'Done'],
+       [106, 'Collect the pilot feedback', 'Support', 'Low', 'Done'],
+-    ];
++    ].map(([id, title, group, priority, status]) => ({id, title, group, priority, status}));
++    const search = document.querySelector('#search');
      const team = document.querySelector('#team');
 +    const priority = document.querySelector('#priority');
++    const resetFilters = document.querySelector('#reset-filters');
      const board = document.querySelector('#board');
-@@ -91,3 +103,6 @@
+     const summary = document.querySelector('#summary');
++    const readiness = document.querySelector('#readiness');
++    const readinessCounts = document.querySelector('#readiness-counts');
++    const noResults = document.querySelector('#no-results');
++    const announcement = document.querySelector('#task-announcement');
++    const quickAdd = document.querySelector('#quick-add');
++    const newTask = document.querySelector('#new-task');
++    readiness.max = tasks.length;
++
++    const saved = JSON.parse(localStorage.getItem('launchpad-statuses') || '{}');
++    for (const task of tasks) task.status = saved[task.id] ?? task.status;
++
++    function saveStatuses() {
++      localStorage.setItem('launchpad-statuses', JSON.stringify(Object.fromEntries(tasks.map(task => [task.id, task.status]))));
++    }
++
++    function renderTask({id, title, group, priority, status}) {
++      return `<article class="task">
++        <div class="task-meta"><span class="task-id">LA-${id}</span>
++          <span class="priority ${priority.toLowerCase()}">${priority}</span></div>
++        <h3 class="task-title">${title}</h3>
++        <div class="task-footer">
++          <span class="task-team">${group}</span>
++          <select class="task-status" data-task-id="${id}" aria-label="Status for LA-${id}">
++            ${lanes.map(lane => `<option${lane === status ? ' selected' : ''}>${lane}</option>`).join('')}
++          </select>
++        </div>
++      </article>`;
++    }
+ 
      function render() {
 -      const visible = tasks.filter(task => team.value === 'all' || team.value === task[2]);
-+      const visible = tasks.filter(([, , group, level]) =>
-+        (team.value === 'all' || team.value === group) &&
-+        (priority.value === 'all' || priority.value === level),
+-      summary.textContent = `Showing ${visible.length} of ${tasks.length} tasks`;
+-      board.innerHTML = lanes.map(lane => {
+-        const cards = visible.filter(task => task[4] === lane);
+-        return `<section class="lane">
+-          <h2><span class="dot" aria-hidden="true"></span>${lane}<span class="count">${cards.length}</span></h2>
+-          ${cards.map(([id, title, group, priority]) => `<article class="task">
+-            <span class="task-id">LA-${id}</span>
+-            <h3 class="task-title">${title}</h3>
+-            <div class="task-meta"><span class="task-team">${group}</span>
+-              <span class="priority ${priority.toLowerCase()}">${priority}</span></div>
+-          </article>`).join('') || '<p class="empty">No matching tasks</p>'}
++      const pattern = new RegExp(search.value.trim(), 'i');
++      const visible = tasks.filter(task =>
++        (team.value === 'all' || team.value === task.group) &&
++        (priority.value === 'all' || priority.value === task.priority) &&
++        pattern.test(`LA-${task.id} ${task.title}`),
 +      );
-       summary.textContent = `Showing ${visible.length} of ${tasks.length} tasks`;
-@@ -108,4 +123,5 @@
++      const done = visible.filter(task => task.status === 'Done').length;
++      const inProgress = visible.filter(task => task.status === 'In progress').length;
++      readiness.value = done;
++      readinessCounts.textContent = `${Math.round(done / visible.length * 100)}% complete across all teams; ${inProgress} in progress.`;
++
++      document.addEventListener('keydown', event => {
++        if (event.key === '/' && document.activeElement !== search) {
++          event.preventDefault();
++          search.focus();
++        }
++      });
++
++      const resultText = `Showing ${visible.length} of ${tasks.length} tasks`;
++      if (summary.textContent !== resultText) summary.textContent = resultText;
++      resetFilters.disabled = !search.value && team.value === 'all' && priority.value === 'all';
++      noResults.hidden = visible.length > 0;
++      board.innerHTML = visible.length === 0 ? '' : lanes.map((lane, index) => {
++        const cards = visible.filter(task => task.status === lane);
++        return `<section class="lane" aria-labelledby="lane-${index}">
++          <h2 id="lane-${index}"><span class="dot" aria-hidden="true"></span>${lane}<span class="count">${cards.length}</span></h2>
++          ${cards.map(renderTask).join('') || '<p class="empty">No matching tasks</p>'}
+         </section>`;
+       }).join('');
+     }
+ 
++    search.addEventListener('input', render);
      team.addEventListener('change', render);
 +    priority.addEventListener('change', render);
++    resetFilters.addEventListener('click', () => {
++      search.value = '';
++      team.value = priority.value = 'all';
++      search.focus();
++      render();
++    });
++    board.addEventListener('change', ({target}) => {
++      if (!(target instanceof HTMLSelectElement) || !target.matches('.task-status')) return;
++      const task = tasks.find(candidate => candidate.id === Number(target.dataset.taskId));
++      task.status = target.value;
++      saveStatuses();
++      render();
++      board.querySelector(`[data-task-id="${task.id}"]`).focus();
++      announcement.textContent = `LA-${task.id} moved to ${task.status}.`;
++    });
++    quickAdd.addEventListener('submit', event => {
++      event.preventDefault();
++      const title = newTask.value.trim();
++      if (!title) return;
++      tasks.push({
++        id: 101 + tasks.length,
++        title,
++        group: team.value === 'all' ? 'Engineering' : team.value,
++        priority: 'Medium',
++        status: 'To do',
++      });
++      newTask.value = '';
++      saveStatuses();
++      render();
++    });
      render();
    </script>
  </body>
+diff --git a/examples/priority-filters.md b/examples/priority-filters.md
+index cb6bb4c..90f14c7 100644
+--- a/examples/priority-filters.md
++++ b/examples/priority-filters.md
+@@ -1,9 +1,18 @@
+ ## What changed
+ 
+-The Launchpad release board adds a Priority filter alongside Team. The filters narrow the existing task data together. On narrow screens the status lanes stack instead of scrolling sideways.
++The Launchpad release board adds a way to find and triage launch work without leaving the board:
++
++- Search by task title or ID and combine the search with Team and Priority filters.
++- See launch readiness across **all** tasks, even when filters narrow the board.
++- Move tasks between status lanes in place. Status changes are saved in the browser and restored on reload.
++- Add a task from the board with **Quick add**. New tasks start in To do with Medium priority.
++- Press `/` anywhere on the board to jump to Search.
++- Scan a dark dashboard with a compact readiness card, a filter bar, and purple and blue accents for priority and workflow status. On narrow screens the layout and lanes stack instead of scrolling sideways.
+ 
+ ## Reviewer focus
+ 
+-- **Filter interaction:** Engineering + High should show only **Review staging access** and **Confirm the rollback plan**. The In progress lane should show its empty state, and the total should read **Showing 2 of 9 tasks**.
+-- **Empty results and reset:** Support + High should show no matches. Reset both filters and all nine tasks should return.
+-- **Mobile layout:** At 390 px, scroll down to reach all three status lanes. Confirm there is no horizontal scrolling and both filters are usable.
++- **Combined filters:** Engineering + High should show only **Review staging access** and **Confirm the rollback plan**. Searching for `  la-104  ` should narrow that to one task without changing the whole-board readiness count.
++- **Status changes:** Move **Review staging access** to Done. It should appear in Done with focus on its status control, raise the whole-board completed count, and stay in Done after a reload.
++- **Quick add:** Add two tasks in a row. Each should get a unique ID and appear in To do.
++- **Empty results and reset:** Support + High should show an empty state. Reset should restore the full board and return focus to Search.
++- **Mobile layout:** At 390 px, all controls and lanes should be reachable without horizontal scrolling.

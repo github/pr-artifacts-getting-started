@@ -27,6 +27,8 @@ It includes sample artifacts you can explore on an example pull request, then re
 - To publish an artifact, send a `PUT` request to `/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{name}`. This creates the artifact, or replaces an existing artifact with the same name. The recipes here use the GitHub CLI to make this request.
 - Artifacts appear in the pull request's **Artifacts** tab. They're separate from the files you download from an Actions run.
 
+To create and publish artifacts with your own scripts, workflows, or AI agents, see [Adding artifacts to a pull request](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request) and the [pull request artifacts reference](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) in GitHub Docs.
+
 ## Try it on Launchpad
 
 Open [`demo/index.html`](demo/index.html) in a browser to try the board yourself.
@@ -54,12 +56,12 @@ gh repo create "$repo" --private --source=. --remote=origin --push
 git switch -c demo/priority-filters
 git apply --check examples/priority-filters.patch
 git apply examples/priority-filters.patch
-git add demo/index.html
-git commit -m "Add priority filtering and stack lanes on mobile"
+git add demo/index.html examples/priority-filters.md
+git commit -m "Turn the release board into a launch triage workspace"
 git push origin HEAD
 gh pr create --repo "$repo" --base main --head demo/priority-filters \
-  --title "Add priority filtering and improve the mobile release board" \
-  --body "Add a priority filter and stack the board lanes on mobile. Review Assessment and Visual Diff in the Artifacts tab."
+  --title "Turn the release board into a launch triage workspace" \
+  --body "Add search, filters, status changes, and quick add to the release board. Review Assessment and Visual Diff in the Artifacts tab."
 ```
 
 ### Generate and publish the artifacts
