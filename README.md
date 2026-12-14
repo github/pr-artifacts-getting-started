@@ -5,7 +5,7 @@ Give reviewers more than a code diff. This starter shows how to attach two kinds
 | Artifact | What a reviewer gets | Best for |
 | --- | --- | --- |
 | **Assessment** | A short Markdown brief with branch state, what changed, and where to focus the review. | Any repository |
-| **Visual Diff** | An interactive HTML comparison of real before/after screenshots on desktop and mobile. | Websites and web apps |
+| **Visual Diff** | An HTML before/after slider with screenshot pins, browser checks, walkthrough steps, and touched files. | Websites and web apps |
 
 These are **pull request artifacts**. They appear in the pull request's **Artifacts** tab, not in an Actions run's artifact download list.
 
@@ -64,6 +64,6 @@ In this repository, you can also run **Actions → Publish example visual diff**
 ## Use the recipes in your repo
 
 - **Assessment:** Copy [`assessment.mjs`](recipes/assessment.mjs) and [`github.mjs`](recipes/github.mjs). Write short Markdown notes that explain the change and identify concrete reviewer checks, using the [example notes](examples/priority-filters.md) as a model. The script pulls the branch state and diff stats from GitHub, so the notes do not need to restate them. "No merge conflicts detected" is not a CI or approval verdict.
-- **Visual Diff:** Copy [`visual-diff.mjs`](recipes/visual-diff.mjs) and [`github.mjs`](recipes/github.mjs). Check that both PR commits are available locally. Replace the demo's `git show`/`page.setContent` capture with your own trusted base and head builds, using the same fixture data, viewport sizes, and page state for both. Replace the optional filter walkthrough with a meaningful interaction from your app. The resulting comparison uses embedded images and CSS controls, so reviewers do not need a preview server to open it.
+- **Visual Diff:** Copy [`visual-diff.mjs`](recipes/visual-diff.mjs), [`visual-diff-card.mjs`](recipes/visual-diff-card.mjs), and [`github.mjs`](recipes/github.mjs). Check that both PR commits are available locally. Replace the demo's `git show`/`page.setContent` capture with your own trusted base and head builds, using the same fixture data, viewport sizes, and page state for both. Point the pins and walkthrough at meaningful changes in your app. The comparison embeds its images and controls, so reviewers do not need a preview server.
 
 Both recipes publish against the PR head they inspected and refuse to publish if the PR has closed or its base/head changed during generation.
