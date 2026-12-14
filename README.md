@@ -13,7 +13,7 @@ These are **pull request artifacts**. They appear in the pull request's **Artifa
 
 Launchpad is a small release board with nine fictional tasks. Open [`demo/index.html`](demo/index.html) in a browser; no build, backend, or database is needed.
 
-The example PR adds a Priority filter alongside Team and stacks the status lanes on narrow screens. Start by reading the assessment for review focus, then open the visual diff to see how the same change looks at desktop and mobile widths.
+The [example PR](https://github.com/github/pr-artifacts-getting-started/pull/1) adds a Priority filter alongside Team and stacks the status lanes on narrow screens. Start by reading the assessment for review focus, then open the visual diff to see how the same change looks at desktop and mobile widths.
 
 ### Open the example PR
 
