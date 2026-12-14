@@ -5,7 +5,7 @@ The Launchpad release board adds a way to find and triage launch work without le
 - Search by task title or ID and combine the search with Team and Priority filters.
 - See launch readiness across **all** tasks, even when filters narrow the board.
 - Move tasks between status lanes in place. The readiness meter and lane counts update immediately. Status changes last until the page is reloaded.
-- Scan a compact readiness card, filter bar, and task cards that group the ID, priority, team, and status. On narrow screens the layout and lanes stack instead of scrolling sideways.
+- Scan a dark dashboard with a compact readiness card, a filter bar, and purple and blue accents for priority and workflow status. On narrow screens the layout and lanes stack instead of scrolling sideways.
 
 ## Reviewer focus
 

@@ -6,62 +6,74 @@
   <title>Launchpad | Release board</title>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       font: 16px/1.45 system-ui, sans-serif;
-      color: #172131;
-      background: #f7f8fa;
-      --surface: #fff;
-      --border: #dce1ea;
-      --muted: #526074;
-      --accent: #4542b6;
+      color: #f6f6f8;
+      background: #09090b;
+      --panel: #111114;
+      --surface: #19191e;
+      --border: #303037;
+      --muted: #b7b7c3;
+      --violet: #c4b0ff;
+      --blue: #90baff;
     }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); }
-    .masthead, main { width: min(1120px, 100% - 32px); margin-inline: auto; }
-    .masthead { display: flex; align-items: center; gap: 9px; min-height: 52px; }
-    .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: #fff; background: var(--accent); font-size: .8rem; font-weight: 800; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); }
+    .masthead, main { width: min(1180px, 100% - 32px); margin-inline: auto; }
+    .masthead { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+    .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: #111018; background: linear-gradient(135deg, var(--violet), var(--blue)); }
     .brand { font-weight: 750; letter-spacing: -.025em; }
-    .workspace { color: var(--muted); font-size: .75rem; margin-left: auto; }
-    main { padding-block: 24px; }
-    .overview { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(17rem, .63fr); gap: 16px; margin-bottom: 16px; }
-    .eyebrow { margin: 0; color: var(--accent); font-size: .7rem; font-weight: 750; letter-spacing: .1em; }
-    h1 { margin: 2px 0 4px; font-size: clamp(1.9rem, 5vw, 2.65rem); line-height: 1.1; letter-spacing: -.04em; }
-    .description { margin: 0; color: var(--muted); font-size: .92rem; }
-    .readiness { display: grid; gap: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; }
-    .readiness h2 { margin: 0; font-size: .86rem; }
-    .readiness p { margin: 0; color: var(--muted); font-size: .78rem; }
-    progress { width: 100%; height: 7px; accent-color: var(--accent); }
-    .controls { display: grid; align-items: end; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .workspace { display: flex; align-items: center; gap: 6px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: .72rem; margin-left: auto; }
+    .workspace::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+    main { padding-block: 18px 24px; }
+    .overview {
+      display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(16rem, .57fr);
+      gap: 14px 20px; margin-bottom: 12px; padding: 13px 16px;
+      border: 1px solid var(--border); border-radius: 15px;
+      background: radial-gradient(ellipse at top left, #281b42, transparent 64%), var(--panel);
+    }
+    .eyebrow { margin: 0; color: var(--violet); font-size: .65rem; font-weight: 750; letter-spacing: .14em; }
+    h1 { margin: 3px 0 4px; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.04; letter-spacing: -.05em; }
+    .description { margin: 0; color: var(--muted); font-size: .85rem; }
+    .readiness { display: grid; gap: 6px; background: #111116; border: 1px solid #3a3748; border-radius: 10px; padding: 9px 11px; }
+    .readiness h2 { margin: 0; font-size: .82rem; letter-spacing: -.01em; }
+    .readiness p { margin: 0; color: var(--muted); font-size: .73rem; }
+    progress { width: 100%; height: 6px; accent-color: var(--blue); }
+    progress::-webkit-progress-bar { background: #30303b; border-radius: 999px; }
+    progress::-webkit-progress-value { background: linear-gradient(90deg, var(--violet), var(--blue)); border-radius: 999px; }
+    .controls { display: grid; align-items: end; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
     .controls label { display: grid; gap: 4px; min-width: 0; font-size: .78rem; font-weight: 650; }
-    select, input, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid #8593a6; border-radius: 7px; padding: 6px 9px; }
+    select, input, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid #62626f; border-radius: 7px; padding: 6px 9px; }
+    input::placeholder { color: var(--muted); }
     .controls input, .controls select { min-width: 0; width: 100%; }
-    .controls button { border-color: transparent; color: var(--accent); font-size: .78rem; font-weight: 650; cursor: pointer; }
-    .controls button:hover:not(:disabled) { background: #efefff; }
-    .controls button:disabled { cursor: default; color: var(--muted); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .summary { margin: 9px 0; color: var(--muted); font-size: .8rem; }
+    .controls button { border-color: transparent; background: transparent; color: var(--violet); font-size: .78rem; font-weight: 650; cursor: pointer; }
+    .controls button:hover:not(:disabled) { background: #262034; }
+    .controls button:disabled { cursor: default; color: #a0a0ac; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .summary { margin: 8px 0; color: var(--muted); font-size: .76rem; }
     .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .lane { min-width: 0; border: 1px solid var(--border); background: #eef1f5; padding: 9px; border-radius: 12px; }
-    .lane h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding-inline: 3px; font-size: .87rem; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #68768f; }
-    .lane:nth-child(2) .dot { background: var(--accent); }
-    .lane:nth-child(3) .dot { background: #278462; }
-    .count { margin-left: auto; color: var(--muted); background: var(--surface); border-radius: 100px; padding: 0 6px; font-size: .72rem; font-weight: 650; }
-    .task { background: var(--surface); border: 1px solid #d9e0ea; border-radius: 9px; padding: 8px 10px; box-shadow: 0 1px 2px #1721310a; }
+    .lane { min-width: 0; border: 1px solid var(--border); background: var(--panel); padding: 9px; border-radius: 12px; }
+    .lane h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding-inline: 3px; font-size: .84rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+    .lane:nth-child(2) .dot { background: var(--blue); }
+    .lane:nth-child(3) .dot { background: var(--violet); }
+    .count { margin-left: auto; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0 6px; font-size: .7rem; font-weight: 650; }
+    .task { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+    .task:focus-within { border-color: #6a6b80; }
     .task + .task { margin-top: 7px; }
     .task-id, .task-team, .empty { color: var(--muted); font-size: .75rem; }
     .task-id { font-variant-numeric: tabular-nums; }
     .task-title { margin: 4px 0 6px; font-size: .94rem; line-height: 1.25; letter-spacing: -.01em; }
     .task-meta, .task-footer { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
     .task-footer { flex-wrap: wrap; }
-    .task-status { max-width: 100%; padding: 3px 5px; font-size: .72rem; cursor: pointer; }
-    .priority { padding: 1px 7px; border-radius: 100px; font-size: .7rem; font-weight: 650; }
-    .high { color: #8e2d36; background: #ffedef; }
-    .medium { color: #64470c; background: #fff3da; }
-    .low { color: #3d506d; background: #edf2f8; }
+    .task-status { max-width: 100%; background: var(--panel); padding: 3px 5px; font-size: .72rem; cursor: pointer; }
+    .priority { padding: 1px 7px; border: 1px solid transparent; border-radius: 999px; font-size: .68rem; font-weight: 650; }
+    .high { color: var(--violet); background: #29213d; border-color: #483a62; }
+    .medium { color: var(--blue); background: #192941; border-color: #344768; }
+    .low { color: var(--muted); background: #25252c; border-color: #393941; }
     .empty { margin: 0; padding: 8px 3px; }
-    .no-results { padding: 20px; border: 1px dashed #b9c3d1; border-radius: 12px; background: var(--surface); text-align: center; }
+    .no-results { padding: 20px; border: 1px dashed #62626f; border-radius: 12px; background: var(--panel); text-align: center; }
     .no-results h2 { margin: 0 0 4px; font-size: 1rem; }
     .no-results p { margin: 0; color: var(--muted); font-size: .85rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -78,7 +90,11 @@
 <body>
   <header>
     <div class="masthead">
-      <span class="mark" aria-hidden="true">L</span>
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
       <span class="brand">Launchpad</span>
       <span class="workspace">Product workspace</span>
     </div>
