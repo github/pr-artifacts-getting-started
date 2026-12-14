@@ -7,61 +7,71 @@
   <style>
     :root {
       color-scheme: light;
-      font: 16px/1.5 system-ui, sans-serif;
-      color: #17243b;
-      background: #f7f8fc;
+      font: 16px/1.45 system-ui, sans-serif;
+      color: #172131;
+      background: #f7f8fa;
+      --surface: #fff;
+      --border: #dce1ea;
+      --muted: #526074;
+      --accent: #4542b6;
     }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    header { color: #fff; background: #192849; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); }
     .masthead, main { width: min(1120px, 100% - 32px); margin-inline: auto; }
-    .masthead { display: flex; align-items: center; gap: 12px; min-height: 60px; }
-    .mark { padding: 2px 8px; border-radius: 6px; background: #5065b2; font-weight: 800; }
-    .brand { font-weight: 750; }
-    .workspace { color: #d3ddff; font-size: .85rem; margin-left: auto; }
+    .masthead { display: flex; align-items: center; gap: 9px; min-height: 52px; }
+    .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: #fff; background: var(--accent); font-size: .8rem; font-weight: 800; }
+    .brand { font-weight: 750; letter-spacing: -.025em; }
+    .workspace { color: var(--muted); font-size: .75rem; margin-left: auto; }
     main { padding-block: 24px; }
-    .eyebrow { margin: 0; color: #3a50a0; font-size: .78rem; font-weight: 750; letter-spacing: .1em; }
-    h1 { margin: 2px 0 4px; font-size: clamp(1.9rem, 5vw, 2.45rem); line-height: 1.15; }
-    .description { margin: 0; color: #53617b; }
-    .readiness { display: grid; gap: 4px; background: #eaedfb; border: 1px solid #d5dcf6; border-radius: 12px; padding: 10px 14px; margin-block: 16px; }
-    .readiness h2 { margin: 0; font-size: 1rem; }
-    .readiness p { margin: 0; color: #3c4b72; font-size: .85rem; }
-    progress { width: 100%; height: 8px; accent-color: #465bb0; }
-    .controls { display: grid; align-items: end; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px 12px; }
-    .controls label { display: grid; gap: 4px; min-width: 0; font-size: .85rem; font-weight: 650; }
-    select, input, button { font: inherit; color: inherit; background: #fff; border: 1px solid #aeb9d0; border-radius: 8px; padding: 6px 10px; }
+    .overview { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(17rem, .63fr); gap: 16px; margin-bottom: 16px; }
+    .eyebrow { margin: 0; color: var(--accent); font-size: .7rem; font-weight: 750; letter-spacing: .1em; }
+    h1 { margin: 2px 0 4px; font-size: clamp(1.9rem, 5vw, 2.65rem); line-height: 1.1; letter-spacing: -.04em; }
+    .description { margin: 0; color: var(--muted); font-size: .92rem; }
+    .readiness { display: grid; gap: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; }
+    .readiness h2 { margin: 0; font-size: .86rem; }
+    .readiness p { margin: 0; color: var(--muted); font-size: .78rem; }
+    progress { width: 100%; height: 7px; accent-color: var(--accent); }
+    .controls { display: grid; align-items: end; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .controls label { display: grid; gap: 4px; min-width: 0; font-size: .78rem; font-weight: 650; }
+    select, input, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid #8593a6; border-radius: 7px; padding: 6px 9px; }
     .controls input, .controls select { min-width: 0; width: 100%; }
-    .controls button { font-size: .85rem; font-weight: 650; cursor: pointer; }
-    .controls button:disabled { cursor: default; color: #53617b; background: #eef1f8; }
-    :focus-visible { outline: 2px solid #465bb0; outline-offset: 2px; }
-    .summary { margin: 8px 0 12px; color: #53617b; font-size: .85rem; }
+    .controls button { border-color: transparent; color: var(--accent); font-size: .78rem; font-weight: 650; cursor: pointer; }
+    .controls button:hover:not(:disabled) { background: #efefff; }
+    .controls button:disabled { cursor: default; color: var(--muted); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .summary { margin: 9px 0; color: var(--muted); font-size: .8rem; }
     .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .lane { min-width: 0; border: 1px solid #dfe4f1; background: #eef1f8; padding: 10px; border-radius: 12px; }
-    .lane h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding-inline: 3px; font-size: .95rem; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #68768f; }
-    .lane:nth-child(2) .dot { background: #465bb0; }
+    .lane { min-width: 0; border: 1px solid var(--border); background: #eef1f5; padding: 9px; border-radius: 12px; }
+    .lane h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding-inline: 3px; font-size: .87rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #68768f; }
+    .lane:nth-child(2) .dot { background: var(--accent); }
     .lane:nth-child(3) .dot { background: #278462; }
-    .count { margin-left: auto; color: #53617b; font-weight: 500; }
-    .task { background: #fff; border: 1px solid #dfe4f1; border-radius: 9px; padding: 8px 10px; }
+    .count { margin-left: auto; color: var(--muted); background: var(--surface); border-radius: 100px; padding: 0 6px; font-size: .72rem; font-weight: 650; }
+    .task { background: var(--surface); border: 1px solid #d9e0ea; border-radius: 9px; padding: 8px 10px; box-shadow: 0 1px 2px #1721310a; }
     .task + .task { margin-top: 7px; }
-    .task-id, .task-team, .empty { color: #53617b; font-size: .78rem; }
-    .task-title { margin: 4px 0 8px; font-size: .93rem; line-height: 1.25; }
-    .task-meta { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-    .task-status { width: 100%; margin-top: 6px; padding: 3px 6px; font-size: .78rem; }
-    .priority { padding: 1px 7px; border-radius: 100px; font-size: .74rem; font-weight: 650; }
-    .high { color: #892417; background: #ffebe5; }
-    .medium { color: #654800; background: #fff2cc; }
-    .low { color: #2e4876; background: #e8efff; }
+    .task-id, .task-team, .empty { color: var(--muted); font-size: .75rem; }
+    .task-id { font-variant-numeric: tabular-nums; }
+    .task-title { margin: 4px 0 6px; font-size: .94rem; line-height: 1.25; letter-spacing: -.01em; }
+    .task-meta, .task-footer { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+    .task-footer { flex-wrap: wrap; }
+    .task-status { max-width: 100%; padding: 3px 5px; font-size: .72rem; cursor: pointer; }
+    .priority { padding: 1px 7px; border-radius: 100px; font-size: .7rem; font-weight: 650; }
+    .high { color: #8e2d36; background: #ffedef; }
+    .medium { color: #64470c; background: #fff3da; }
+    .low { color: #3d506d; background: #edf2f8; }
     .empty { margin: 0; padding: 8px 3px; }
-    .no-results { padding: 16px; border: 1px dashed #aeb9d0; border-radius: 12px; background: #fff; }
+    .no-results { padding: 20px; border: 1px dashed #b9c3d1; border-radius: 12px; background: var(--surface); text-align: center; }
     .no-results h2 { margin: 0 0 4px; font-size: 1rem; }
-    .no-results p { margin: 0; color: #53617b; }
+    .no-results p { margin: 0; color: var(--muted); font-size: .85rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     @media (max-width: 720px) {
-      .board { grid-template-columns: minmax(0, 1fr); }
+      .overview, .board { grid-template-columns: minmax(0, 1fr); }
       .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .search, .controls button { grid-column: 1 / -1; }
+      .search { grid-column: 1 / -1; }
+      .controls button { grid-column: 2; justify-self: end; }
       .controls input, .controls select, .controls button, .task-status { min-height: 36px; }
+      .controls input, .controls select, .task-status { font-size: 1rem; }
     }
   </style>
 </head>
@@ -74,14 +84,18 @@
     </div>
   </header>
   <main>
-    <p class="eyebrow">PROJECT ALPHA</p>
-    <h1>Release board</h1>
-    <p class="description">Find launch work, prioritize what needs attention, and update task status.</p>
-    <section class="readiness" aria-labelledby="readiness-title">
-      <h2 id="readiness-title">Release readiness</h2>
-      <progress id="readiness" aria-labelledby="readiness-title"></progress>
-      <p id="readiness-counts"></p>
-    </section>
+    <div class="overview">
+      <div>
+        <p class="eyebrow">PROJECT ALPHA</p>
+        <h1>Release board</h1>
+        <p class="description">Find, prioritize, and move work before launch.</p>
+      </div>
+      <section class="readiness" aria-labelledby="readiness-title">
+        <h2 id="readiness-title">Release readiness</h2>
+        <progress id="readiness" aria-labelledby="readiness-title"></progress>
+        <p id="readiness-counts"></p>
+      </section>
+    </div>
     <div class="controls">
       <label class="search">Search tasks
         <input id="search" type="search" placeholder="Task title or ID" autocomplete="off">
@@ -139,13 +153,15 @@
 
     function renderTask({id, title, group, priority, status}) {
       return `<article class="task">
-        <span class="task-id">LA-${id}</span>
-        <h3 class="task-title">${title}</h3>
-        <div class="task-meta"><span class="task-team">${group}</span>
+        <div class="task-meta"><span class="task-id">LA-${id}</span>
           <span class="priority ${priority.toLowerCase()}">${priority}</span></div>
-        <select class="task-status" data-task-id="${id}" aria-label="Status for LA-${id}">
-          ${lanes.map(lane => `<option${lane === status ? ' selected' : ''}>${lane}</option>`).join('')}
-        </select>
+        <h3 class="task-title">${title}</h3>
+        <div class="task-footer">
+          <span class="task-team">${group}</span>
+          <select class="task-status" data-task-id="${id}" aria-label="Status for LA-${id}">
+            ${lanes.map(lane => `<option${lane === status ? ' selected' : ''}>${lane}</option>`).join('')}
+          </select>
+        </div>
       </article>`;
     }
 
