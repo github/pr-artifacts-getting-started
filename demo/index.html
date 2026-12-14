@@ -44,6 +44,9 @@
     .medium { color: #654800; background: #fff2cc; }
     .low { color: #2e4876; background: #e8efff; }
     .empty { margin: 0; padding: 8px 3px; }
+    @media (max-width: 720px) {
+      .board { grid-template-columns: minmax(0, 1fr); overflow-x: visible; }
+    }
   </style>
 </head>
 <body>
@@ -67,6 +70,14 @@
           <option>Support</option>
         </select>
       </label>
+      <label>Priority
+        <select id="priority">
+          <option value="all">All priorities</option>
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
+      </label>
       <p class="summary" id="summary" role="status"></p>
     </div>
     <div class="board" id="board" aria-label="Release tasks"></div>
@@ -85,11 +96,15 @@
       [106, 'Collect the pilot feedback', 'Support', 'Low', 'Done'],
     ];
     const team = document.querySelector('#team');
+    const priority = document.querySelector('#priority');
     const board = document.querySelector('#board');
     const summary = document.querySelector('#summary');
 
     function render() {
-      const visible = tasks.filter(task => team.value === 'all' || team.value === task[2]);
+      const visible = tasks.filter(([, , group, level]) =>
+        (team.value === 'all' || team.value === group) &&
+        (priority.value === 'all' || priority.value === level),
+      );
       summary.textContent = `Showing ${visible.length} of ${tasks.length} tasks`;
       board.innerHTML = lanes.map(lane => {
         const cards = visible.filter(task => task[4] === lane);
@@ -106,6 +121,7 @@
     }
 
     team.addEventListener('change', render);
+    priority.addEventListener('change', render);
     render();
   </script>
 </body>
