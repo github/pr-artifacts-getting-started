@@ -9,6 +9,7 @@ It includes sample artifacts you can explore on an example pull request, then re
 - **Launchpad demo** ([`demo/index.html`](demo/index.html)): a small, static release board with nine fictional tasks. It gives the example pull request a realistic UI change to review, with no build, backend, or database.
 - **Example pull request** ([#1](https://github.com/github/pr-artifacts-getting-started/pull/1)): adds search, filters, status changes, and quick add to Launchpad. Open its **Artifacts** tab to see three sample artifacts. The pull request won't be merged, and it includes intentionally seeded bugs so you can see how artifacts surface problems.
 - **Recipes** ([`recipes/`](recipes)): Node.js scripts that generate the Assessment and Visual Diff and publish them to a pull request. Copy them into your repository and adapt them.
+- **Agent instructions** ([`AGENTS.md`](AGENTS.md)): how any AI agent can write and publish artifacts. See [Create artifacts with any AI agent](#create-artifacts-with-any-ai-agent).
 - **Example notes** ([`examples/`](examples)): the reviewer notes used to write the example pull request's Assessment.
 - **Workflow** ([`publish-example-visual-diff.yml`](.github/workflows/publish-example-visual-diff.yml)): a GitHub Actions workflow that regenerates the example pull request's Visual Diff.
 
@@ -85,6 +86,44 @@ In this repository, you can also run **Actions → Publish example visual diff**
 - **Visual Diff:** Copy [`visual-diff.mjs`](recipes/visual-diff.mjs), the [`visual-diff-report/`](recipes/visual-diff-report) renderer, and [`github.mjs`](recipes/github.mjs). Check that both PR commits are available locally. Replace the demo's `git show`/`page.route` capture with your own trusted base and head builds, using the same fixture data, viewport sizes, and page state for both. Point the pins and walkthrough at meaningful changes in your app. The comparison embeds its images and controls, so reviewers do not need a preview server.
 
 Both recipes publish against the PR head they inspected and refuse to publish if the PR has closed or its base/head changed during generation.
+
+## Create artifacts with any AI agent
+
+You don't need Copilot or these scripts to publish artifacts. Any agent that can run the GitHub CLI, such as Copilot CLI, Claude Code, Codex, or Cursor, can write an artifact and publish it with the REST API. [`AGENTS.md`](AGENTS.md) gives agents the format and publishing details, and many agents read it automatically.
+
+Open your agent in a clone of your repository and try one of these prompts:
+
+**Assessment**
+
+```text
+Write an Assessment artifact for pull request #<number> in <owner>/<repo>.
+Use Markdown with three sections: branch state (mergeability, commits behind
+base, checks), what changed (grouped by area, with file links), and reviewer
+focus (3–5 concrete checks, each tied to a file or behavior). Keep it under
+one screen. Publish it as the "Assessment" artifact for the PR's head commit.
+```
+
+**Visual Diff**
+
+```text
+Create a Visual Diff artifact for pull request #<number> in <owner>/<repo>.
+Run the app on the base and head commits, take matching desktop and mobile
+screenshots, and build a single self-contained HTML page with a before/after
+slider and short notes on each visible change. No scripts or external assets;
+embed images as data: URIs. Publish it as the "Visual Diff" embedded_html
+artifact for the PR's head commit.
+```
+
+To publish an artifact yourself, save it to a file and run:
+
+```sh
+gh api --method PUT "repos/OWNER/REPO/pulls/NUMBER/artifacts/Assessment" \
+  -f type=generic \
+  -f commit_oid="$(gh pr view NUMBER --repo OWNER/REPO --json headRefOid --jq .headRefOid)" \
+  -F body=@assessment.md
+```
+
+Use `type=embedded_html` for HTML artifacts, and URL-encode names that contain spaces, such as `Visual%20Diff`.
 
 ## Requirements
 
