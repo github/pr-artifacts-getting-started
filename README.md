@@ -79,7 +79,7 @@ node recipes/visual-diff.mjs "$repo" "$pr" --publish
 
 Open the PR's **Artifacts** tab and select **Assessment** or **Visual Diff**. Publishing requires PR artifacts to be available for the repository and permission to write to the pull request. The local previews are `out/assessment.md` and `out/visual-diff.html`; open the HTML file directly in a browser.
 
-In this repository, you can also run **Actions → Publish example visual diff** on `main` to refresh the example PR's HTML artifact without installing Chromium locally.
+If npm or Chromium can't run on your machine, for example because your network blocks the npm registry, publish the Visual Diff from GitHub Actions instead. [`publish-example-visual-diff.yml`](.github/workflows/publish-example-visual-diff.yml) is an example workflow: it installs Playwright on a GitHub-hosted runner and publishes with the workflow's token. In this repository, run **Actions → Publish example visual diff** on `main` to refresh the example PR's Visual Diff.
 
 ## Use the recipes in your repo
 
