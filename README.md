@@ -59,6 +59,8 @@ node recipes/visual-diff.mjs "$repo" "$pr" --publish
 
 Open the PR's **Artifacts** tab and select `assessment` or `visual-diff`. Publishing requires PR artifacts to be available for the repository and permission to write to the pull request. The local previews are `out/assessment.md` and `out/visual-diff.html`; open the HTML file directly in a browser.
 
+In this repository, you can also run **Actions → Publish example visual diff** on `main` to refresh the example PR's HTML artifact without installing Chromium locally.
+
 ## Use the recipes in your repo
 
 - **Assessment:** Copy [`assessment.mjs`](recipes/assessment.mjs) and [`github.mjs`](recipes/github.mjs). Write short Markdown notes that explain the change and identify concrete reviewer checks, using the [example notes](examples/priority-filters.md) as a model. The script pulls the branch state and diff stats from GitHub, so the notes do not need to restate them. "No merge conflicts detected" is not a CI or approval verdict.
