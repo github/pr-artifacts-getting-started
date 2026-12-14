@@ -52,6 +52,9 @@
     .controls button:disabled { cursor: default; color: #a0a0ac; }
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .summary { margin: 8px 0; color: var(--muted); font-size: .76rem; }
+    .quick-add { display: flex; gap: 8px; margin-top: 10px; }
+    .quick-add input { flex: 1; min-width: 0; }
+    .quick-add button { color: #111018; background: linear-gradient(135deg, var(--violet), var(--blue)); border: 0; font-weight: 650; cursor: pointer; }
     .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .lane { min-width: 0; border: 1px solid var(--border); background: var(--panel); padding: 9px; border-radius: 12px; }
     .lane h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding-inline: 3px; font-size: .84rem; }
@@ -134,6 +137,10 @@
       </label>
       <button id="reset-filters" type="button">Reset filters</button>
     </div>
+    <form class="quick-add" id="quick-add">
+      <input id="new-task" placeholder="Add a launch task…" autocomplete="off">
+      <button type="submit">Add task</button>
+    </form>
     <p class="summary" id="summary" role="status"></p>
     <p class="sr-only" id="task-announcement" role="status"></p>
     <section class="no-results" id="no-results" hidden>
@@ -165,7 +172,16 @@
     const readinessCounts = document.querySelector('#readiness-counts');
     const noResults = document.querySelector('#no-results');
     const announcement = document.querySelector('#task-announcement');
+    const quickAdd = document.querySelector('#quick-add');
+    const newTask = document.querySelector('#new-task');
     readiness.max = tasks.length;
+
+    const saved = JSON.parse(localStorage.getItem('launchpad-statuses') || '{}');
+    for (const task of tasks) task.status = saved[task.id] ?? task.status;
+
+    function saveStatuses() {
+      localStorage.setItem('launchpad-statuses', JSON.stringify(Object.fromEntries(tasks.map(task => [task.id, task.status]))));
+    }
 
     function renderTask({id, title, group, priority, status}) {
       return `<article class="task">
@@ -182,16 +198,23 @@
     }
 
     function render() {
-      const query = search.value.trim().toLowerCase();
+      const pattern = new RegExp(search.value.trim(), 'i');
       const visible = tasks.filter(task =>
         (team.value === 'all' || team.value === task.group) &&
         (priority.value === 'all' || priority.value === task.priority) &&
-        `LA-${task.id} ${task.title}`.toLowerCase().includes(query),
+        pattern.test(`LA-${task.id} ${task.title}`),
       );
-      const done = tasks.filter(task => task.status === 'Done').length;
-      const inProgress = tasks.filter(task => task.status === 'In progress').length;
+      const done = visible.filter(task => task.status === 'Done').length;
+      const inProgress = visible.filter(task => task.status === 'In progress').length;
       readiness.value = done;
-      readinessCounts.textContent = `${done} of ${tasks.length} complete across all teams; ${inProgress} in progress.`;
+      readinessCounts.textContent = `${Math.round(done / visible.length * 100)}% complete across all teams; ${inProgress} in progress.`;
+
+      document.addEventListener('keydown', event => {
+        if (event.key === '/' && document.activeElement !== search) {
+          event.preventDefault();
+          search.focus();
+        }
+      });
 
       const resultText = `Showing ${visible.length} of ${tasks.length} tasks`;
       if (summary.textContent !== resultText) summary.textContent = resultText;
@@ -219,9 +242,25 @@
       if (!(target instanceof HTMLSelectElement) || !target.matches('.task-status')) return;
       const task = tasks.find(candidate => candidate.id === Number(target.dataset.taskId));
       task.status = target.value;
+      saveStatuses();
       render();
       board.querySelector(`[data-task-id="${task.id}"]`).focus();
       announcement.textContent = `LA-${task.id} moved to ${task.status}.`;
+    });
+    quickAdd.addEventListener('submit', event => {
+      event.preventDefault();
+      const title = newTask.value.trim();
+      if (!title) return;
+      tasks.push({
+        id: 101 + tasks.length,
+        title,
+        group: team.value === 'all' ? 'Engineering' : team.value,
+        priority: 'Medium',
+        status: 'To do',
+      });
+      newTask.value = '';
+      saveStatuses();
+      render();
     });
     render();
   </script>
