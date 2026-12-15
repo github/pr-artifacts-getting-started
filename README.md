@@ -1,8 +1,8 @@
 # Getting started with pull request artifacts
 
-This repository helps you get started with **pull request artifacts**, now in public preview as of December 15, 2026. Artifacts give pull requests an **Artifacts** tab where people, apps, and agents can attach reports, screenshots, and other review evidence alongside the code. To learn more, see the [GitHub Changelog](https://github.blog/changelog/).
+This repository helps you get started with **pull request artifacts**, now in public preview as of December 15, 2026. Artifacts give pull requests an **Artifacts** tab where people, apps, and agents can attach reports, screenshots, and other review evidence alongside the code. It includes sample artifacts you can explore on an example pull request, then recreate and adapt for your own repositories. We'll keep adding sample artifacts here as we go.
 
-It includes sample artifacts you can explore on an example pull request, then recreate and adapt for your own repositories. We'll keep adding sample artifacts here as we go.
+To learn more, see the [GitHub Changelog](https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/) or checkout our [documentation on adding artifacts to a pull request](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request).
 
 ## What's in this repository
 
