@@ -44,6 +44,10 @@
     .medium { color: #654800; background: #fff2cc; }
     .low { color: #2e4876; background: #e8efff; }
     .empty { margin: 0; padding: 8px 3px; }
+    .handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+    .handoff button { font: inherit; color: #fff; background: #465bb0; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    .task-size { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .78rem; }
+    .task-size select { padding: 3px 6px; }
   </style>
 </head>
 <body>
@@ -70,6 +74,11 @@
       <p class="summary" id="summary" role="status"></p>
     </div>
     <div class="board" id="board" aria-label="Release tasks"></div>
+    <div class="handoff">
+      <button id="download" type="button">Download CSV</button>
+      <p class="summary">Export all tasks and their sizes, regardless of filter.</p>
+    </div>
+    <p class="summary" id="size-announcement" role="status"></p>
   </main>
   <script>
     const lanes = ['To do', 'In progress', 'Done'];
@@ -87,6 +96,59 @@
     const team = document.querySelector('#team');
     const board = document.querySelector('#board');
     const summary = document.querySelector('#summary');
+    const sizeAnnouncement = document.querySelector('#size-announcement');
+    const sizeOptions = ['1', '2', '3', '5', '8'];
+    const storageKey = 'launchpad-task-sizes';
+    const sizes = new Map();
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+        throw new Error('Expected a task-to-size map');
+      }
+      for (const [id] of tasks) {
+        if (sizeOptions.includes(saved[id])) sizes.set(id, saved[id]);
+      }
+    } catch (error) {
+      console.warn('Could not read Launchpad task sizes:', error);
+      sizeAnnouncement.textContent = 'Saved task sizes could not be loaded.';
+    }
+
+    function csvCell(value) {
+      const text = String(value);
+      const safe = /^\s*[=+\-@]|^[\t\r\n]/.test(text) ? `'${text}` : text;
+      return `"${safe.replaceAll('"', '""')}"`;
+    }
+
+    document.querySelector('#download').addEventListener('click', () => {
+      const rows = [
+        ['ID', 'Task', 'Team', 'Priority', 'Status', 'Size (points)'],
+        ...tasks.map(([id, title, group, priority, status]) =>
+          [`LA-${id}`, title, group, priority, status, sizes.get(id) ?? '']),
+      ];
+      const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+      const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'launchpad-handoff.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    board.addEventListener('change', ({target}) => {
+      if (!target.matches('select[data-size-task]')) return;
+      const id = Number(target.dataset.sizeTask);
+      if (target.value === '') sizes.delete(id);
+      else if (sizeOptions.includes(target.value)) sizes.set(id, target.value);
+      else return;
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(sizes)));
+        sizeAnnouncement.textContent = target.value ? `LA-${id} sized at ${target.value} points.` : `Size cleared for LA-${id}.`;
+      } catch (error) {
+        console.warn('Could not save Launchpad task sizes:', error);
+        sizeAnnouncement.textContent = 'Size updated, but it could not be saved to this browser.';
+      }
+    });
 
     function render() {
       const visible = tasks.filter(task => team.value === 'all' || team.value === task[2]);
@@ -100,6 +162,12 @@
             <h3 class="task-title">${title}</h3>
             <div class="task-meta"><span class="task-team">${group}</span>
               <span class="priority ${priority.toLowerCase()}">${priority}</span></div>
+            <label class="task-size">Size (points)
+              <select data-size-task="${id}" aria-label="Size in points for LA-${id}">
+                <option value="">Not sized</option>
+                ${sizeOptions.map(size => `<option${sizes.get(id) === size ? ' selected' : ''}>${size}</option>`).join('')}
+              </select>
+            </label>
           </article>`).join('') || '<p class="empty">No matching tasks</p>'}
         </section>`;
       }).join('');
