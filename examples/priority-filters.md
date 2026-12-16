@@ -1,9 +1,18 @@
 ## What changed
 
-The Launchpad release board adds a Priority filter alongside Team. The filters narrow the existing task data together. On narrow screens the status lanes stack instead of scrolling sideways.
+The Launchpad release board adds a way to find and triage launch work without leaving the board:
+
+- Search by task title or ID and combine the search with Team and Priority filters.
+- See launch readiness across **all** tasks, even when filters narrow the board.
+- Move tasks between status lanes in place. Status changes are saved in the browser and restored on reload.
+- Add a task from the board with **Quick add**. New tasks start in To do with Medium priority.
+- Press `/` anywhere on the board to jump to Search.
+- Scan a dark dashboard with a compact readiness card, a filter bar, and purple and blue accents for priority and workflow status. On narrow screens the layout and lanes stack instead of scrolling sideways.
 
 ## Reviewer focus
 
-- **Filter interaction:** Engineering + High should show only **Review staging access** and **Confirm the rollback plan**. The In progress lane should show its empty state, and the total should read **Showing 2 of 9 tasks**.
-- **Empty results and reset:** Support + High should show no matches. Reset both filters and all nine tasks should return.
-- **Mobile layout:** At 390 px, scroll down to reach all three status lanes. Confirm there is no horizontal scrolling and both filters are usable.
+- **Combined filters:** Engineering + High should show only **Review staging access** and **Confirm the rollback plan**. Searching for `  la-104  ` should narrow that to one task without changing the whole-board readiness count.
+- **Status changes:** Move **Review staging access** to Done. It should appear in Done with focus on its status control, raise the whole-board completed count, and stay in Done after a reload.
+- **Quick add:** Add two tasks in a row. Each should get a unique ID and appear in To do.
+- **Empty results and reset:** Support + High should show an empty state. Reset should restore the full board and return focus to Search.
+- **Mobile layout:** At 390 px, all controls and lanes should be reachable without horizontal scrolling.
